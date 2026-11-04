@@ -1,0 +1,201 @@
+\documentclass[uplatex,dvipdfmx,a4paper,11pt]{jsarticle}
+
+\usepackage[margin=20mm,headheight=16pt,footskip=11mm]{geometry}
+\usepackage[dvipdfmx]{graphicx,xcolor,hyperref}
+\usepackage{pxjahyper}
+\usepackage{booktabs,tabularx,array,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+
+\definecolor{FpuPurple}{HTML}{6A3D8F}
+\definecolor{FpuGreen}{HTML}{A6C43A}
+\definecolor{Navy}{HTML}{18334D}
+\definecolor{Blue}{HTML}{2C6487}
+\definecolor{Orange}{HTML}{D96A3A}
+\definecolor{PaleGreen}{HTML}{F1F5E5}
+\definecolor{PaleBlue}{HTML}{EAF2F7}
+\definecolor{PaleOrange}{HTML}{FAEEE8}
+\definecolor{LightGray}{HTML}{F3F4F5}
+\definecolor{MidGray}{HTML}{66727D}
+\definecolor{RuleGray}{HTML}{D8DDE1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  pdftitle={橋田ゼミ冬の音楽展2026 企画書変更内容 Ver.0.5からVer.0.6},
+  pdfauthor={福知山公立大学 橋田ゼミ}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MidGray}橋田ゼミ冬の音楽展2026}
+\fancyhead[R]{\small\color{MidGray}企画書 変更内容}
+\fancyfoot[L]{\small\color{MidGray}福知山公立大学 橋田ゼミ}
+\fancyfoot[R]{\small\color{MidGray}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{Navy}}
+  {\colorbox{Navy}{\color{white}\makebox[2.2em][c]{\thesection}}}
+  {0.8em}{}
+  [\vspace{0.25em}{\color{RuleGray}\titlerule}]
+\titlespacing*{\section}{0pt}{1.8em}{1em}
+
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.35em,topsep=0.4em}
+\renewcommand{\arraystretch}{1.35}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\newcommand{\badge}[2]{\colorbox{#1}{\textcolor{Navy}{\small #2}}}
+\newcommand{\confirmed}{\badge{PaleGreen}{確定}}
+\newcommand{\proposal}{\badge{PaleBlue}{案}}
+\newcommand{\pending}{\badge{PaleOrange}{要確認}}
+\newcommand{\infobox}[2]{%
+  \begin{center}
+    \begin{tikzpicture}
+      \node[draw=RuleGray,fill=#1,rounded corners=2pt,inner sep=9pt,
+            text width=0.93\linewidth,align=left]{#2};
+    \end{tikzpicture}
+  \end{center}
+}
+
+\begin{document}
+
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Navy] (current page.north west) rectangle ([yshift=-19mm]current page.north east);
+  \fill[FpuGreen] ([xshift=22mm,yshift=-19mm]current page.north west)
+    rectangle ([xshift=82mm,yshift=-21mm]current page.north west);
+  \fill[FpuPurple] ([xshift=82mm,yshift=-19mm]current page.north west)
+    rectangle ([xshift=142mm,yshift=-21mm]current page.north west);
+\end{tikzpicture}
+
+\vspace*{13mm}
+\begin{flushright}
+  \includegraphics[width=23mm]{assets/fpu-logomark.png}
+\end{flushright}
+
+\vspace{7mm}
+{\color{Blue}\bfseries\large 福知山公立大学 橋田ゼミ}\par
+\vspace{5mm}
+{\Huge\bfseries\color{Navy} 企画書 変更内容}\par
+\vspace{3mm}
+{\Large\color{MidGray} Ver. 0.5 → Ver. 0.6}\par
+
+\vspace{10mm}
+\begin{tikzpicture}
+  \node[fill=Navy,text=white,minimum width=0.94\linewidth,
+        minimum height=27mm,rounded corners=3pt,align=left,inner xsep=11mm]{%
+        \fontsize{20.74}{25}\selectfont\bfseries 橋田ゼミ冬の音楽展2026\\[-1mm]
+        \fontsize{11}{16}\selectfont\mdseries 10月27日議事録の反映内容};
+\end{tikzpicture}
+
+\vspace{10mm}
+\noindent\begin{tabularx}{\linewidth}{@{}L{39mm}Y@{}}
+  \toprule
+  \textbf{比較対象} & Ver. 0.5（2026年10月27日）→ Ver. 0.6（2026年11月4日） \\
+  \textbf{反映した記録} & 10月27日 企画調整担当／会場・機材担当 議事録 \\
+  \textbf{主な更新領域} & 当日進行、発表時間、時間割の代替案、送迎・積載、確認事項 \\
+  \textbf{文書の用途} & 指導教員・4年生・作成者が、前版からの差分と次の判断事項を確認するための資料 \\
+  \bottomrule
+\end{tabularx}
+
+\vfill
+\infobox{PaleOrange}{%
+  \textbf{読み方}\quad
+  本資料の時刻や持ち時間には、まだ全体確認が必要な「案」が含まれる。\confirmed は確認済み、\proposal はたたき台、\pending は次回協議等で判断する事項を示す。}
+
+\clearpage
+
+\section{変更点サマリー}
+
+\small
+\noindent\begin{tabularx}{\linewidth}{@{}L{29mm}L{54mm}Y L{19mm}@{}}
+  \toprule
+  \textbf{項目} & \textbf{Ver. 0.5} & \textbf{Ver. 0.6} & \textbf{状態} \\
+  \midrule
+  開催時間 & 開場・開演・終演時刻は未定 & 16:00～20:00を基本案として提示。開場・終演確定時刻は引き続き未定 & \proposal \\
+  研究中間発表 & 午前の実施を想定、詳細時間は未定 & 16:00～18:00。3年生7名・4年生5名、1名10分で計120分 & \proposal \\
+  1名の発表枠 & 未記載 & 発表7分、質疑2分、交代1分 & \proposal \\
+  個人発表 & 午後の合同企画・演奏として概括 & 18:00～19:00。個人は準備込み10分、バンドは20分程度を想定 & \proposal \\
+  合同企画 & 所要時間未定 & 19:00～20:00を仮置き。必要時間により短縮・再配分を検討 & \proposal \\
+  時間割の別案 & 未記載 & 中間発表を3限・5限に分け、3年生を3限、4年生を5限に配置する案を追加 & \proposal \\
+  送迎 & 未記載 & 送迎希望アンケートを実施する方針を追加 & \confirmed \\
+  楽器・機材の車載 & 対象の棚卸し・積載計画が必要 & 車載確定、未定、空きがあれば車載、数量未定に分類 & \proposal \\
+  \bottomrule
+\end{tabularx}
+\normalsize
+
+\vspace{5mm}
+\infobox{PaleBlue}{%
+  \textbf{変更していない主な事項}\quad
+  正式名称、開催日（2026年12月15日）、会場（福知山サンホテル 扇ホール）、一般公開、演奏曲、担当体制は前版を継続する。}
+
+\section{当日進行案の追加}
+
+\noindent\begin{tabularx}{\linewidth}{@{}L{31mm}L{48mm}Y@{}}
+  \toprule
+  \textbf{時間} & \textbf{内容} & \textbf{Ver. 0.6で加えた前提} \\
+  \midrule
+  16:00～18:00 & 研究中間発表 & 12名×10分。発表順は既存の仮案を利用可能 \\
+  18:00～19:00 & 個人発表 & 楽器演奏4名とゼミバンド等。転換・準備を持ち時間へ含める \\
+  19:00～20:00 & 「みんなで一曲」 & 所要時間を楽譜・会場担当と確認し、余剰時間があれば他枠へ配分 \\
+  \bottomrule
+\end{tabularx}
+
+\clearpage
+
+\section{会場・機材情報の具体化}
+
+\noindent\begin{tabularx}{\linewidth}{@{}L{32mm}Y@{}}
+  \toprule
+  \textbf{区分} & \textbf{10月27日時点の整理} \\
+  \midrule
+  車載確定 & バイオリン2、鍵盤ハーモニカ2、ドラム、ハープ、ハンドベル、キーボード、トライアングル、ウィンドチャイム \\
+  車載確定（機材） & ライト4、Hueライト2、Wi-Fi機器、プロジェクター \\
+  車載未定 & ベース2、トランペット、ギター2、ホルン \\
+  空きがあれば車載 & ギター1、トランペット \\
+  数量未定 & 譜面台、電源タップ \\
+  \bottomrule
+\end{tabularx}
+
+\vspace{4mm}
+\infobox{PaleOrange}{%
+  \textbf{注意}\quad
+  「空きがあれば車載」は確定ではない。未定品の寸法と数量、乗車人数、車両の積載可能量を確認してから最終判断する。}
+
+\section{Ver. 0.6で明確にした確認事項}
+
+\begin{enumerate}[leftmargin=2em,itemsep=0.7em]
+  \item 個人発表を準備込み1名10分とするか。
+  \item 「みんなで一曲」に60分必要か。短縮する場合、余った時間をどの枠へ配分するか。
+  \item 2年生に研究中間発表を見てもらうか。
+  \item 16:00～20:00案と、3限・5限に中間発表を分ける案のどちらを採用するか。
+  \item 一般来場者向けの開場時刻・公開対象時間をどう設定するか。
+  \item 送迎希望、車載未定楽器、譜面台・電源タップの数量をいつまでに確定するか。
+\end{enumerate}
+
+\section{次のアクション}
+
+\noindent\begin{tabularx}{\linewidth}{@{}L{39mm}Y L{29mm}@{}}
+  \toprule
+  \textbf{担当} & \textbf{作業} & \textbf{目安} \\
+  \midrule
+  企画調整 & 3つの持ち時間確認、2年生の参加確認、基本案と代替案の比較 & 次回全体協議 \\
+  会場・機材 & 送迎アンケート、未定楽器の寸法・数量確認、積載表更新 & 積載計画確定前 \\
+  楽譜作成・演奏 & 「みんなで一曲」の演奏・転換・準備に必要な時間を回答 & 次回時間調整前 \\
+  広報 & 一般公開する時間帯が決まり次第、HP・チラシ・SNSを更新 & 時刻確定後 \\
+  \bottomrule
+\end{tabularx}
+
+\vfill
+\begin{center}
+  {\color{RuleGray}\rule{0.7\linewidth}{0.4pt}}\\[0.8em]
+  {\small\color{MidGray}
+  本資料は2026年11月4日作成。企画書Ver. 0.5とVer. 0.6の主な差分を要約した内部共有資料です。}
+\end{center}
+
+\end{document}

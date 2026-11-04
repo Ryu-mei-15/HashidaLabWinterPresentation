@@ -959,6 +959,28 @@ main section {
   border: 1px solid rgba(7, 19, 37, 0.2);
 }
 
+.program-grid--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.program-grid--three .program-card {
+  min-height: 28rem;
+  padding: clamp(2rem, 3.5vw, 3rem);
+}
+
+.program-grid--three .program-time {
+  margin-bottom: 5rem;
+}
+
+.program-grid--three .program-card h3 {
+  font-size: clamp(1.75rem, 2.8vw, 2.65rem);
+}
+
+.program-grid--three .program-card small {
+  right: clamp(2rem, 3.5vw, 3rem);
+  left: clamp(2rem, 3.5vw, 3rem);
+}
+
 .program-card {
   position: relative;
   min-height: 30rem;
