@@ -1,0 +1,17 @@
+{
+  "updatedAt": "2026-11-26T00:00:00.000Z",
+  "posts": [
+    {
+      "url": "https://www.instagram.com/p/DfZiNrWkq_X/?img_index=1",
+      "image": "./assets/instagram-post-01.jpg",
+      "alt": "橋田ゼミのInstagram投稿のプレビュー",
+      "caption": ""
+    },
+    {
+      "url": "https://www.instagram.com/p/DfrhqH5kjo8/?img_index=1",
+      "image": "./assets/instagram-post-02.jpg",
+      "alt": "橋田ゼミのInstagram投稿のプレビュー",
+      "caption": ""
+    }
+  ]
+}

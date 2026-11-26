@@ -39,3 +39,47 @@ if (menuButton && siteMenu) {
     if (event.key === 'Escape') setMenu(false);
   });
 }
+
+const instagramPosts = document.querySelector('#instagram-posts');
+if (instagramPosts) {
+  fetch('./instagram-posts.json', { cache: 'no-cache' })
+    .then((response) => {
+      if (!response.ok) throw new Error('Instagram feed unavailable');
+      return response.json();
+    })
+    .then(({ posts }) => {
+      if (!Array.isArray(posts) || posts.length === 0) return;
+      const cards = posts.slice(0, 2).map((post) => {
+        const url = new URL(post.url);
+        if (!['instagram.com', 'www.instagram.com'].includes(url.hostname)) return null;
+        if (typeof post.image !== 'string' || !post.image.startsWith('./assets/')) return null;
+
+        const card = document.createElement('a');
+        card.className = 'instagram-post';
+        card.href = url.href;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+
+        const image = document.createElement('img');
+        image.src = post.image;
+        image.alt = post.alt || '橋田ゼミのInstagram投稿';
+        image.width = 640;
+        image.height = 640;
+        image.loading = 'lazy';
+        card.append(image);
+
+        if (post.caption) {
+          const caption = document.createElement('p');
+          caption.textContent = post.caption;
+          card.append(caption);
+        }
+
+        const label = document.createElement('span');
+        label.textContent = '投稿をInstagramで見る（外部サイト）';
+        card.append(label);
+        return card;
+      }).filter(Boolean);
+      if (cards.length > 0) instagramPosts.replaceChildren(...cards);
+    })
+    .catch(() => {});
+}

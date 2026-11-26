@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
@@ -24,14 +26,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Check Instagram configuration
+        id: instagram
+        run: |
+          if [ -n "$INSTAGRAM_ACCESS_TOKEN" ]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'ready=false' >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+
+      - name: Update Instagram previews
+        if: steps.instagram.outputs.ready == 'true'
+        run: node scripts/update-instagram.mjs
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload site
+        if: github.event_name != 'schedule' || steps.instagram.outputs.ready == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
       - name: Deploy to GitHub Pages
+        if: github.event_name != 'schedule' || steps.instagram.outputs.ready == 'true'
         id: deployment
         uses: actions/deploy-pages@v4

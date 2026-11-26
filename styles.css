@@ -1186,6 +1186,71 @@ main section {
   gap: 1rem;
 }
 
+.journal-social {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  color: var(--ink);
+}
+
+.journal-social-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.journal-social-heading h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 500;
+}
+
+.instagram-posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.instagram-post {
+  display: block;
+  min-width: 0;
+  padding: 1rem;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.instagram-post img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #fafafa;
+}
+
+.instagram-post span {
+  display: inline-block;
+  margin-top: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.instagram-post p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+}
+
+.instagram-post:hover span,
+.instagram-post:focus-visible span {
+  text-decoration-thickness: 2px;
+}
+
 .journal-visual {
   position: relative;
   grid-row: 1 / 3;
@@ -1900,6 +1965,10 @@ main section {
   .journal-grid {
     grid-template-columns: 1fr;
     grid-template-rows: 20rem repeat(3, 13rem);
+  }
+
+  .instagram-posts {
+    grid-template-columns: 1fr;
   }
 
   .journal-visual,
