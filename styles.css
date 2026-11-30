@@ -436,7 +436,104 @@ main section {
   gap: clamp(3rem, 8vw, 8rem);
   width: min(calc(100% - 3rem), var(--max));
   margin-inline: auto;
-  padding: clamp(6rem, 11vw, 10rem) 0;
+  padding: clamp(6rem, 11vw, 10rem) 0 clamp(3rem, 5vw, 5rem);
+}
+
+.access-inner {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 3rem), var(--max));
+  margin-inline: auto;
+  padding-bottom: clamp(6rem, 10vw, 9rem);
+}
+
+.access-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.access-heading h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 500;
+}
+
+.access-heading > p {
+  margin: 0;
+  color: #4f5864;
+}
+
+.access-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.access-list > div {
+  min-width: 0;
+  padding: 1.6rem;
+  background: var(--white);
+  border: 1px solid rgba(7, 19, 37, 0.09);
+}
+
+.access-list dt {
+  margin-bottom: 0.7rem;
+  color: #947027;
+  font-weight: 700;
+}
+
+.access-list dd {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.access-map {
+  position: relative;
+  overflow: hidden;
+  background: #ece9e2;
+}
+
+.access-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 42vw, 480px);
+  border: 0;
+}
+
+.access-map-link {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  padding: 0.7rem 1rem;
+  color: var(--white);
+  background: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.access-map-link:hover,
+.access-map-link:focus-visible {
+  background: #304c6a;
+}
+
+.access-source {
+  margin: 1rem 0 0;
+  color: #4f5864;
+  font-size: 0.85rem;
+}
+
+.access-source a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
 }
 
 .venue-card {
@@ -662,6 +759,7 @@ main section {
   .intro,
   .details-inner,
   .venue-inner,
+  .access-inner,
   .notice-inner,
   .footer-inner {
     width: min(calc(100% - 2rem), var(--max));
@@ -684,6 +782,10 @@ main section {
 
   .venue-card {
     order: 2;
+  }
+
+  .access-list {
+    grid-template-columns: 1fr;
   }
 
   .notice-row {
