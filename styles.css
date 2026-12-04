@@ -1065,6 +1065,43 @@ main section {
   grid-template-columns: repeat(3, 1fr);
 }
 
+.program-grid--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.program-grid--four .program-card {
+  min-height: 24rem;
+  padding: clamp(2rem, 3.5vw, 3rem);
+}
+
+.program-grid--four .program-time {
+  margin-bottom: 2.5rem;
+}
+
+.program-grid--four .program-card small {
+  position: relative;
+  display: block;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  margin-top: 1.75rem;
+}
+
+.program-speakers {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+
+.program-speakers li {
+  white-space: nowrap;
+}
+
 .program-grid--three .program-card {
   min-height: 28rem;
   padding: clamp(2rem, 3.5vw, 3rem);
@@ -2047,6 +2084,7 @@ main section {
   }
 
   .program-grid,
+  .program-grid--four,
   .instrument-list,
   .project-photo-grid {
     grid-template-columns: 1fr;
