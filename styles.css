@@ -960,6 +960,7 @@ main section {
 .section-heading h2,
 .program h2,
 .exhibits-section h2,
+.solo-section h2,
 .band-section h2,
 .journal h2,
 .process-section h2,
@@ -1340,6 +1341,10 @@ main section {
 
 .band-section {
   background: var(--paper-deep);
+}
+
+.solo-section {
+  background: var(--paper);
 }
 
 .band-grid {
