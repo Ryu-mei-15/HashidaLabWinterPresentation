@@ -104,9 +104,20 @@ a {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
+  gap: 1.2rem;
   font-size: 0.82rem;
   letter-spacing: 0.08em;
+}
+
+@media (min-width: 801px) and (max-width: 1050px) {
+  .site-nav {
+    gap: 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .brand-copy small {
+    display: none;
+  }
 }
 
 .site-nav a {
@@ -948,6 +959,8 @@ main section {
 
 .section-heading h2,
 .program h2,
+.exhibits-section h2,
+.band-section h2,
 .journal h2,
 .process-section h2,
 .sound-section h2,
@@ -1198,6 +1211,182 @@ main section {
 .program-card--afternoon small {
   color: rgba(255, 253, 247, 0.55);
   border-color: var(--line);
+}
+
+.program-card-link {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #695017;
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+
+/* Demo exhibition */
+.exhibit-feature {
+  background: var(--paper-deep);
+}
+
+.exhibit-feature-inner {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: center;
+}
+
+.exhibit-feature h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.7rem, 5vw, 5rem);
+  font-weight: 500;
+  line-height: 1.18;
+}
+
+.exhibit-feature-inner > div:first-child > p:not(.section-kicker) {
+  max-width: 35rem;
+  margin: 1.6rem 0 2rem;
+  color: #46505c;
+}
+
+.exhibit-feature-panel {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  background: var(--ink-soft);
+  color: var(--white);
+}
+
+.exhibit-feature-panel > span {
+  color: var(--amber-bright);
+  font-size: 0.8rem;
+  letter-spacing: 0.13em;
+}
+
+.exhibit-feature-panel ul {
+  margin: 1.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exhibit-feature-panel li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.exhibit-feature-panel strong {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.exhibit-feature-panel small,
+.exhibit-feature-panel p {
+  color: rgba(255, 253, 247, 0.7);
+  font-size: 0.9rem;
+}
+
+.exhibit-feature-panel p {
+  margin: 1.5rem 0 0;
+}
+
+.exhibits-section {
+  background: var(--paper);
+}
+
+.exhibit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line-dark);
+  background: var(--line-dark);
+}
+
+.exhibit-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 20rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--white);
+}
+
+.exhibit-card-category {
+  color: #806329;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.exhibit-card h3 {
+  margin: 1.4rem 0 0.75rem;
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.exhibit-card p {
+  margin: 0 0 1.5rem;
+  color: #46505c;
+}
+
+.exhibit-card small {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-dark);
+  color: #5c5d5c;
+  font-size: 0.9rem;
+}
+
+.band-section {
+  background: var(--paper-deep);
+}
+
+.band-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.band-card {
+  padding: clamp(2rem, 4vw, 3.5rem);
+  background: var(--white);
+}
+
+.band-card > span {
+  color: #806329;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.band-card h3 {
+  margin: 1.2rem 0 2rem;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 500;
+}
+
+.band-card dl {
+  margin: 0;
+}
+
+.band-card dl div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.band-card dt {
+  font-weight: 700;
+}
+
+.band-card dd {
+  margin: 0;
+  color: #46505c;
 }
 
 .program-note,
@@ -1551,6 +1740,12 @@ main section {
   background:
     linear-gradient(120deg, rgba(7, 19, 37, 0.95), rgba(16, 43, 77, 0.9)),
     url("./assets/winter-fukuchiyama.png") center 64% / cover;
+}
+
+.page-hero--exhibits {
+  background:
+    radial-gradient(circle at 78% 38%, rgba(255, 200, 106, 0.16), transparent 25rem),
+    linear-gradient(135deg, #071325 25%, #23485b);
 }
 
 .page-hero-inner {
@@ -1965,6 +2160,10 @@ main section {
 }
 
 @media (max-width: 1000px) {
+  .exhibit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .news-strip-inner {
     grid-template-columns: 10rem 1fr;
   }
@@ -2044,6 +2243,7 @@ main section {
   .section-shell,
   .news-strip-inner,
   .project-feature-inner,
+  .exhibit-feature-inner,
   .page-hero-inner,
   .story-section,
   .event-cta-inner,
@@ -2087,6 +2287,10 @@ main section {
   .program-grid--four,
   .instrument-list,
   .project-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .band-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2185,6 +2389,10 @@ main section {
 }
 
 @media (max-width: 480px) {
+  .exhibit-grid {
+    grid-template-columns: 1fr;
+  }
+
   .brand-copy strong {
     font-size: 0.82rem;
   }
