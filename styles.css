@@ -1116,6 +1116,14 @@ main section {
   text-align: right;
 }
 
+.research-feature-times strong small {
+  display: block;
+  margin-top: 0.3rem;
+  color: rgba(255, 253, 247, 0.7);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
 .research-feature-times p {
   margin: 1.5rem 0 0;
   color: rgba(255, 253, 247, 0.68);
@@ -1229,10 +1237,21 @@ main section {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.3rem 1rem;
-  margin: 0 0 1.5rem;
+  margin: 0 0 0.5rem;
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 500;
+}
+
+.research-chair {
+  margin: 0 0 1.5rem;
+  color: #46505c;
+  font-size: 0.9rem;
+}
+
+.research-chair strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .research-block h3 span {
@@ -1259,12 +1278,12 @@ main section {
   font-weight: 700;
 }
 
-.research-block strong {
+.research-block li strong {
   display: block;
   font-size: 1.05rem;
 }
 
-.research-block strong small {
+.research-block li strong small {
   margin-left: 0.3rem;
   color: #59616b;
   font-size: 0.8rem;
