@@ -1101,19 +1101,96 @@ main section {
   margin-top: 1.75rem;
 }
 
-.program-speakers {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.45rem 1rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 1rem;
+.research-schedule {
+  margin-top: clamp(4rem, 7vw, 6rem);
+  scroll-margin-top: 2rem;
 }
 
-.program-speakers li {
-  white-space: nowrap;
+.research-schedule-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.research-schedule-heading h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  font-weight: 500;
+}
+
+.research-schedule-heading > p {
+  margin: 0;
+  color: #59616b;
+}
+
+.research-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.research-block {
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--white);
+  border-top: 3px solid var(--amber);
+}
+
+.research-block h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+}
+
+.research-block h4 span {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+
+.research-block ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-block li {
+  display: grid;
+  grid-template-columns: 4.2rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line-dark);
+}
+
+.research-block time {
+  color: #75561c;
+  font-weight: 700;
+}
+
+.research-block strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.research-block strong small {
+  margin-left: 0.3rem;
+  color: #59616b;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.research-block li p {
+  margin: 0.2rem 0 0;
+  color: #46505c;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .program-grid--three .program-card {
@@ -1221,6 +1298,10 @@ main section {
   color: #695017;
   font-weight: 700;
   text-underline-offset: 0.25em;
+}
+
+.program-card--afternoon .program-card-link {
+  color: var(--amber-bright);
 }
 
 /* Demo exhibition */
@@ -2299,6 +2380,11 @@ main section {
     grid-template-columns: 1fr;
   }
 
+  .research-schedule-heading,
+  .research-schedule-grid {
+    grid-template-columns: 1fr;
+  }
+
   .program-card {
     min-height: 25rem;
   }
@@ -2394,6 +2480,11 @@ main section {
 }
 
 @media (max-width: 480px) {
+  .research-block li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
   .exhibit-grid {
     grid-template-columns: 1fr;
   }
