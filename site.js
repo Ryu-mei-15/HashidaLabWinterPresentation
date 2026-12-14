@@ -40,6 +40,16 @@ if (menuButton && siteMenu) {
   });
 }
 
+const exhibitPreview = document.querySelector('[data-exhibit-preview]');
+if (exhibitPreview) {
+  const items = Array.from(exhibitPreview.children);
+  for (let index = items.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [items[index], items[swapIndex]] = [items[swapIndex], items[index]];
+  }
+  exhibitPreview.replaceChildren(...items);
+}
+
 const instagramPosts = document.querySelector('#instagram-posts');
 if (instagramPosts) {
   fetch('./instagram-posts.json', { cache: 'no-cache' })
